@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>#EqualChances – Education for All</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(180deg, #fff8e8 0%, #ffe6f2 100%);
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffd36b 0%, #ffb7d4 100%);
+      color: #4a2f2f;
+      padding: 20px 20px;
+      text-align: center;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 1rem;
+    }
+
+    nav {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.7);
+      padding: 10px 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #4a2f2f;
+      transition: 0.3s;
+    }
+
+    nav button:hover {
+      background: rgba(255,255,255,1);
+      transform: translateY(-2px);
+    }
+
+    nav button.active {
+      background: #ffe6f2;
+      border-color: #ffb7d4;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h2 {
+      color: #c45a7a;
+      margin-bottom: 15px;
+    }
+
+    section p {
+      margin-bottom: 15px;
+    }
+
+    .images {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .images img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: rgba(255,255,255,0.85);
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .testimonial p {
+      font-style: italic;
+    }
+
+    .testimonial span {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #c45a7a;
+    }
+
+    form {
+      background: rgba(255,255,255,0.85);
+      padding: 25px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    form label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #4a2f2f;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+    }
+
+    form button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border-radius: 15px;
+      border: none;
+      background: #ffd36b;
+      color: #4a2f2f;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .donation-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .donation-card {
+      background: #fff2d9; /* light yellow */
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .donation-card:nth-child(2) {
+      background: #ffe6f2; /* light pink */
+    }
+
+    .donation-card:nth-child(3) {
+      background: #fff2d9; /* light yellow */
+    }
+
+    .donation-card button {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: none;
+      background: #ffb7d4;
+      color: #4a2f2f;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #ffd36b;
+      color: #4a2f2f;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+
+    /* Mobile friendly */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      section {
+        padding: 30px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>#EqualChances</h1>
+    <p>Education for all children, no matter where they live.</p>
+
+    <nav>
+      <button class="active" onclick="showTab('cause')">Cause</button>
+      <button onclick="showTab('testimonials')">Testimonials</button>
+      <button onclick="showTab('donations')">Donations</button>
+      <button onclick="showTab('share')">Share Your Story</button>
+    </nav>
+  </header>
+
+  <!-- CAUSE SECTION -->
+  <section id="cause">
+    <h2>About the Cause</h2>
+    <p>
+      #EqualChances is a campaign that supports equal access to education for all children.
+      Many children cannot go to school because their families do not have enough money, because they live far from a school,
+      or because they do not have basic school supplies. This is unfair because education is a basic human right.
+    </p>
+    <p>
+      Education helps children learn important skills, gain confidence, and build a better future.
+      It also helps communities grow and become stronger. We want to make sure every child has the same chance to learn.
+    </p>
+
+    <div class="images">
+      <!-- IMAGE 1: Kids in a classroom -->
+      <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=80" alt="Kids in classroom">
+      <!-- IMAGE 2: Books and school supplies -->
+      <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=900&q=80" alt="Books and school supplies">
+      <!-- IMAGE 3: NEW (reliable and education-related) -->
+      <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=900&q=80" alt="Students learning together">
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section id="testimonials" style="display:none;">
+    <h2>Testimonials</h2>
+    <p>Here are real stories from students who were helped by education programs:</p>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>
+          "I used to walk two hours to school every day. With support from a local group,
+          I now have books and a uniform. Education changed my life and gave me hope."
+        </p>
+        <span>- A student from Kenya</span>
+      </div>
+      <div class="testimonial">
+        <p>
+          "When I was young, I couldn't afford school supplies. A donation program helped me
+          and my siblings. Now I want to become a teacher to help others."
+        </p>
+        <span>- A student from India</span>
+      </div>
+      <div class="testimonial">
+        <p>
+          "Education gave me confidence and hope. I learned new skills and now I can help my family."
+        </p>
+        <span>- A student from Brazil</span>
+      </div>
+      <div class="testimonial">
+        <p>
+          "I did not have a school near my home. Online classes helped me learn and finish my studies.
+          I am now preparing for university."
+        </p>
+        <span>- A student from the Philippines</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DONATIONS SECTION -->
+  <section id="donations" style="display:none;">
+    <h2>Donations</h2>
+    <p>
+      Donations help provide school supplies, books, uniforms, and learning tools for children who cannot afford them.
+      Even a small amount can make a big difference.
+    </p>
+
+    <div class="donation-cards">
+      <div class="donation-card">
+        <h3>Donate School Supplies</h3>
+        <p>
+          Pens, notebooks, backpacks, and uniforms help children attend school with confidence.
+          You can donate new or gently used items.
+        </p>
+        <button>Donate Supplies</button>
+      </div>
+
+      <div class="donation-card">
+        <h3>Donate Money</h3>
+        <p>
+          Money donations support education programs, pay for teacher training, and help build schools.
+          A small amount can support one child for a whole month.
+        </p>
+        <button>Donate Money</button>
+      </div>
+
+      <div class="donation-card">
+        <h3>Support Online Learning</h3>
+        <p>
+          Many students need internet access or devices to study online.
+          Donations can help provide tablets, laptops, and internet plans.
+        </p>
+        <button>Support Online Learning</button>
+      </div>
+    </div>
+
+    <p style="margin-top: 20px;">
+      Note: These buttons are for a school project and do not send money. In a real website, they would connect to a payment system.
+    </p>
+  </section>
+
+  <!-- SHARE YOUR STORY SECTION -->
+  <section id="share" style="display:none;">
+    <h2>Share Your Story</h2>
+    <p>
+      Do you have a story about education or a message for other students? Share it here.
+      Your story can inspire others and show how important education is.
+    </p>
+
+    <form onsubmit="submitStory(event)">
+      <label for="name">Your Name (optional)</label>
+      <input type="text" id="name" placeholder="Your name">
+
+      <label for="country">Country (optional)</label>
+      <input type="text" id="country" placeholder="Your country">
+
+      <label for="story">Your Story or Message</label>
+      <textarea id="story" rows="6" placeholder="Write your story here..." required></textarea>
+
+      <button type="submit">Share</button>
+    </form>
+
+    <div id="storyList" style="margin-top: 20px;"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 #EqualChances | Education for All</p>
+  </footer>
+
+  <script>
+    function showTab(tabId) {
+      document.getElementById('cause').style.display = 'none';
+      document.getElementById('testimonials').style.display = 'none';
+      document.getElementById('donations').style.display = 'none';
+      document.getElementById('share').style.display = 'none';
+
+      document.getElementById(tabId).style.display = 'block';
+
+      document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function submitStory(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value || "Anonymous";
+      const country = document.getElementById('country').value || "Unknown";
+      const story = document.getElementById('story').value;
+
+      const storyList = document.getElementById('storyList');
+
+      const newStory = document.createElement('div');
+      newStory.className = 'testimonial';
+      newStory.innerHTML = `
+        <p>"${story}"</p>
+        <span>- ${name}, ${country}</span>
+      `;
+
+      storyList.prepend(newStory);
+
+      document.getElementById('story').value = '';
+      document.getElementById('name').value = '';
+      document.getElementById('country').value = '';
+    }
+  </script>
+
+</body>
+</html>
+
+
+
